@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a1410">
+<title>Munisa Isroilova — holst.ink</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1410;
+    --warm: #f5f0e8;
+    --gold: #c9a96e;
+    --muted: #8a7d6e;
+    --light: #ede7db;
+  }
+ 
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+  body {
+    background: var(--warm);
+    color: var(--ink);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+ 
+  /* QR badge */
+  .qr-badge {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--ink);
+    color: var(--warm);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 6px 10px;
+    border-radius: 2px;
+    z-index: 100;
+    font-family: 'Jost', sans-serif;
+  }
+ 
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+  }
+ 
+  .hero-left {
+    background: var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 3rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+ 
+  .hero-left::before {
+    content: 'M';
+    position: absolute;
+    top: -0.15em;
+    left: -0.1em;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28vw;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+ 
+  .artist-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    font-weight: 300;
+    color: var(--warm);
+    line-height: 1.05;
+    position: relative;
+    z-index: 1;
+  }
+ 
+  .artist-name em {
+    font-style: italic;
+    color: var(--gold);
+  }
+ 
+  .artist-tagline {
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    position: relative;
+    z-index: 1;
+  }
+ 
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    background: #2a2018;
+  }
+ 
+  .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+  }
+ 
+  .hero-img-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #3d2e1e 0%, #1a1410 50%, #2d1f10 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+ 
+  .artwork-placeholder {
+    width: 70%;
+    aspect-ratio: 3/4;
+    border: 1px solid rgba(201,169,110,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+  }
+ 
+  .artwork-placeholder svg {
+    opacity: 0.4;
+  }
+ 
+  .artwork-placeholder span {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    opacity: 0.6;
+    text-transform: uppercase;
+  }
+ 
+  /* Nav dots */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+ 
+  .scroll-hint span {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    writing-mode: vertical-rl;
+  }
+ 
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollpulse 2s ease-in-out infinite;
+  }
+ 
+  @keyframes scrollpulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+ 
+  /* About */
+  .about {
+    padding: 5rem 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+ 
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 0.5rem;
+  }
+ 
+  .about-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+ 
+  .about-text strong {
+    font-weight: 600;
+    color: var(--gold);
+  }
+ 
+  .stats-row {
+    display: flex;
+    gap: 3rem;
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(0,0,0,0.08);
+  }
+ 
+  .stat-item {}
+ 
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1;
+  }
+ 
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+ 
+  /* Gallery */
+  .gallery-section {
+    padding: 4rem 2.5rem;
+    background: var(--light);
+  }
+ 
+  .gallery-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 2.5rem;
+  }
+ 
+  .gallery-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    font-style: italic;
+  }
+ 
+  .gallery-count {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+ 
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(0,0,0,0.1);
+  }
+ 
+  .gallery-item {
+    aspect-ratio: 3/4;
+    background: var(--warm);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+ 
+  .gallery-item:first-child {
+    grid-row: span 2;
+    aspect-ratio: auto;
+  }
+ 
+  .gallery-item-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.6s ease;
+  }
+ 
+  .gallery-item:hover .gallery-item-inner {
+    transform: scale(1.03);
+  }
+ 
+  .gallery-item-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(26,20,16,0.85) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.5rem;
+  }
+ 
+  .gallery-item:hover .gallery-item-overlay {
+    opacity: 1;
+  }
+ 
+  .gallery-item-info {}
+ 
+  .gallery-item-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--warm);
+    font-weight: 300;
+  }
+ 
+  .gallery-item-year {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+ 
+  /* Artwork color blocks */
+  .art-1 { background: linear-gradient(135deg, #8B4513 20%, #D2691E 60%, #F4A460 100%); }
+  .art-2 { background: linear-gradient(160deg, #2F4F4F 0%, #4682B4 50%, #87CEEB 100%); }
+  .art-3 { background: linear-gradient(120deg, #8B0000 0%, #DC143C 40%, #FFB6C1 100%); }
+  .art-4 { background: linear-gradient(150deg, #556B2F 0%, #9ACD32 60%, #F0E68C 100%); }
+  .art-5 { background: linear-gradient(130deg, #4B0082 0%, #9400D3 50%, #E6E6FA 100%); }
+ 
+  /* Masterclasses */
+  .classes-section {
+    padding: 5rem 2.5rem;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+ 
+  .classes-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+ 
+  .classes-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 300;
+    line-height: 1.2;
+  }
+ 
+  .classes-desc {
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: var(--muted);
+    padding-top: 0.5rem;
+  }
+ 
+  .classes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+ 
+  .class-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    gap: 2rem;
+    align-items: center;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+ 
+  .class-item:hover {
+    background: rgba(201,169,110,0.05);
+  }
+ 
+  .class-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    color: var(--gold);
+    min-width: 2rem;
+  }
+ 
+  .class-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+  }
+ 
+  .class-level {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: rgba(0,0,0,0.05);
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+ 
+  .class-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ink);
+    text-align: right;
+  }
+ 
+  .class-price span {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 300;
+    font-family: 'Jost', sans-serif;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+ 
+  /* Contact */
+  .contact-section {
+    padding: 5rem 2.5rem;
+    background: var(--ink);
+    color: var(--warm);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+ 
+  .contact-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.2;
+    color: var(--warm);
+  }
+ 
+  .contact-title strong {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--gold);
+  }
+ 
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+ 
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    text-decoration: none;
+    color: var(--warm);
+    transition: all 0.3s ease;
+    border-radius: 2px;
+  }
+ 
+  .contact-link:hover {
+    border-color: var(--gold);
+    background: rgba(201,169,110,0.1);
+  }
+ 
+  .contact-link-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+ 
+  .contact-link-text {}
+ 
+  .contact-link-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+ 
+  .contact-link-value {
+    font-size: 0.9rem;
+    margin-top: 2px;
+  }
+ 
+  /* Footer */
+  .footer {
+    background: #0f0c09;
+    padding: 1.5rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+ 
+  .footer-brand {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+ 
+  .footer-brand strong {
+    color: var(--gold);
+  }
+ 
+  .footer-link {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+  }
+ 
+  /* Mobile */
+  @media (max-width: 640px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 4rem 1.5rem 2rem; min-height: 60vw; }
+    .hero-right { height: 60vw; }
+    .about { grid-template-columns: 1fr; gap: 1.5rem; padding: 3rem 1.5rem; }
+    .stats-row { gap: 2rem; }
+    .gallery-section { padding: 3rem 1.5rem; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item:first-child { grid-row: auto; }
+    .classes-section { padding: 3rem 1.5rem; }
+    .classes-header { grid-template-columns: 1fr; gap: 1rem; }
+    .class-item { grid-template-columns: auto 1fr; gap: 1rem; }
+    .class-level { display: none; }
+    .contact-section { grid-template-columns: 1fr; padding: 3rem 1.5rem; gap: 2rem; }
+    .footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+ 
+  /* Animations */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+ 
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+ 
+<div class="qr-badge">holst.ink/munisa</div>
+ 
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-left">
+    <h1 class="artist-name">
+      Munisa<br><em>Isroilova</em>
+    </h1>
+    <p class="artist-tagline">Живопись · Графика · Ташкент</p>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-placeholder">
+      <div class="artwork-placeholder">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <rect x="8" y="4" width="32" height="40" stroke="#c9a96e" stroke-width="1"/>
+          <path d="M8 32 L20 20 L28 28 L34 22 L40 32" stroke="#c9a96e" stroke-width="1" fill="none"/>
+          <circle cx="32" cy="14" r="4" stroke="#c9a96e" stroke-width="1"/>
+        </svg>
+        <span>Фото работы</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Листай</span>
+  </div>
+</section>
+ 
+<!-- About -->
+<section class="about fade-up">
+  <div class="section-label">О художнике</div>
+  <div>
+    <p class="about-text">
+      Живопись как <strong>диалог</strong> между внутренним миром и пространством вокруг.
+      Работаю с маслом и акварелью, ищу баланс между
+      структурой и свободой.
+    </p>
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-num">12</div>
+        <div class="stat-label">Лет практики</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">84</div>
+        <div class="stat-label">Работ продано</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Выставок</div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- Gallery -->
+<section class="gallery-section fade-up">
+  <div class="gallery-header">
+    <h2 class="gallery-title">Галерея работ</h2>
+    <span class="gallery-count">18 работ</span>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <div class="gallery-item-inner art-1"></div>
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-info">
+          <div class="gallery-item-title">Утренний свет</div>
+          <div class="gallery-item-year">Масло · 2024</div>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-inner art-2"></div>
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-info">
+          <div class="gallery-item-title">Горизонт</div>
+          <div class="gallery-item-year">Акварель · 2024</div>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-inner art-3"></div>
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-info">
+          <div class="gallery-item-title">Красный этюд</div>
+          <div class="gallery-item-year">Масло · 2023</div>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-inner art-4"></div>
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-info">
+          <div class="gallery-item-title">Весна в городе</div>
+          <div class="gallery-item-year">Акварель · 2023</div>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-inner art-5"></div>
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-info">
+          <div class="gallery-item-title">Тишина</div>
+          <div class="gallery-item-year">Пастель · 2023</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- Masterclasses -->
+<section class="classes-section fade-up">
+  <div class="classes-header">
+    <h2 class="classes-title">Мастер-классы<br>и обучение</h2>
+    <p class="classes-desc">
+      Индивидуальный подход к каждому ученику.
+      Занятия проходят в мастерской или онлайн.
+      Запись по предварительной договорённости.
+    </p>
+  </div>
+  <div class="classes-list">
+    <div class="class-item">
+      <div class="class-num">01</div>
+      <div class="class-name">Основы акварели</div>
+      <div class="class-level">Начинающий</div>
+      <div class="class-price">150 000 ₸<span>за занятие</span></div>
+    </div>
+    <div class="class-item">
+      <div class="class-num">02</div>
+      <div class="class-name">Пленэр — живопись на природе</div>
+      <div class="class-level">Средний</div>
+      <div class="class-price">200 000 ₸<span>за занятие</span></div>
+    </div>
+    <div class="class-item">
+      <div class="class-num">03</div>
+      <div class="class-name">Портрет маслом</div>
+      <div class="class-level">Продвинутый</div>
+      <div class="class-price">250 000 ₸<span>за занятие</span></div>
+    </div>
+    <div class="class-item">
+      <div class="class-num">04</div>
+      <div class="class-name">Курс из 8 занятий</div>
+      <div class="class-level">Любой уровень</div>
+      <div class="class-price">900 000 ₸<span>полный курс</span></div>
+    </div>
+  </div>
+</section>
+ 
+<!-- Contact -->
+<section class="contact-section fade-up">
+  <h2 class="contact-title">
+    Свяжитесь<br>со <strong>мной</strong>
+  </h2>
+  <div class="contact-links">
+    <a href="tel:+998901234567" class="contact-link">
+      <div class="contact-link-icon">📞</div>
+      <div class="contact-link-text">
+        <div class="contact-link-label">Телефон</div>
+        <div class="contact-link-value">+998 90 123 45 67</div>
+      </div>
+    </a>
+    <a href="https://instagram.com" class="contact-link">
+      <div class="contact-link-icon">📸</div>
+      <div class="contact-link-text">
+        <div class="contact-link-label">Instagram</div>
+        <div class="contact-link-value">@kamila.art</div>
+      </div>
+    </a>
+    <a href="https://t.me/kamilaart" class="contact-link">
+      <div class="contact-link-icon">✈️</div>
+      <div class="contact-link-text">
+        <div class="contact-link-label">Telegram</div>
+        <div class="contact-link-value">@kamilaart</div>
+      </div>
+    </a>
+  </div>
+</section>
+ 
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-brand">Профиль на <strong>holst.ink</strong></div>
+  <a href="#" class="footer-link">Создать свой профиль →</a>
+</footer>
+ 
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+ 
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
+ 
